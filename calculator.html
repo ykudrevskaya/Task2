@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простой калькулятор</title>
+    <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=0_egG8KvH5ZduRLRCLSP3VaTpJjXR1Q9ibTfu-wyJT6Yu2JEqTTOKSaRlTaDRJe284oCYCWczlpPvv95Ue4jNz5D06aSSUgWhEBFUr5myYF6QVkJn0SXUIHxzhkmjEvBF1AanHWMFOXdssXWeLc4SRGXWvhgpDQZE9IXX1tMLdnxnAUEyQu6LnRX01cPVOkiWkpJt0AGlDpA54IbvMfMB65ZvUr05pxeQGs0IS8AJRxc5uLBa6z5qW7TqdaW3Vicv7KosrB-9mk48_ZULY9mi-_XctcFkD9kVlmOomW0CR8olBrG6Fs3jRdoRtJGc8DvcBR2XyWcJr0D1nkSQT-UtxPtjTbSQxm8u5OaJIRxDwDKQHjL4MnVAZBn7OtCydfDxQWg1PCJOFJNkZMVPL4chNwQZ1qgcWpV9LBnnO7-9tpch57C1A7s9mbsztMookCvhMWIarzYqOs-sQjPT0umte8jNUgmArQb1lQCZrPUS5qycMYpDOoVW1m_wlDG3sJbCFZ2y2sy11MHpJVmc1OXMH7l8puiubK_85V5BRZ9IasdyR_eyPB2mJqfTFWer61MDi75n7BJ4a2Mc0Vfu4Mfti78h2PEkeyEbh8xc895ofCxRODas7jBG30zwDkMjPlF33sP9wg-W0YM5wTiV3vmlGu4xid_K-6QrUeKqjv1KKY8aqXiGKuy6pYPY7mJu6bPml5MPHWQraahlN6l4V49Lu_KqbE-9nZuwprP6JlVcPLH0lWs5Y7LC0FfXlWBK0Cf8kC3MkeS9sH_Of2SuV-PEjh4Oq3vFsnqNL5B_qH91481zRqTJ3SwlmxU1M27SLl8AJwPKwK0CcPo2N-hhnB8_vf1FrgUL4-s2zAgc23aM5gAA6MQ62t8MTUl7ci2J0Q6nmcJFXPkHQJoPhIbmMMjVCEs2Q0u1SsiEw9B0cq_tkKSqd-MTcuca_s4Qm05SSRXqOZPWRQqhAQeeExQHKAE7L6G8sbPysOGPOMjE_HbzZQoH-_CqBCW59DO3kRKDTRI" charset="UTF-8"></script><style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #calculator {
+            margin-bottom: 20px;
+        }
+        #history {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="calculator">
+    <input type="text" id="input" readonly>
+    <div>
+        <button onclick="appendToInput('7')">7</button>
+        <button onclick="appendToInput('8')">8</button>
+        <button onclick="appendToInput('9')">9</button>
+        <button onclick="appendToInput('/')">/</button>
+    </div>
+    <div>
+        <button onclick="appendToInput('4')">4</button>
+        <button onclick="appendToInput('5')">5</button>
+        <button onclick="appendToInput('6')">6</button>
+        <button onclick="appendToInput('*')">*</button>
+    </div>
+    <div>
+        <button onclick="appendToInput('1')">1</button>
+        <button onclick="appendToInput('2')">2</button>
+        <button onclick="appendToInput('3')">3</button>
+        <button onclick="appendToInput('-')">-</button>
+    </div>
+    <div>
+        <button onclick="appendToInput('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="appendToInput('+')">+</button>
+    </div>
+</div>
+
+<div id="history"></div>
+
+<script>
+    function appendToInput(value) {
+        const inputField = document.getElementById('input');
+        inputField.value += value;
+    }
+
+    function calculate() {
+        const inputField = document.getElementById('input');
+        const expression = inputField.value;
+        
+        try {
+            const result = eval(expression); // мы используем eval здесь для простоты
+            addToHistory(`${expression} = ${result}`);
+            inputField.value = result;
+        } catch (error) {
+            alert('Ошибка в выражении');
+        }
+    }
+
+    function addToHistory(entry) {
+        const historyDiv = document.getElementById('history');
+        const historyEntry = document.createElement('div');
+        historyEntry.textContent = entry;
+        historyDiv.appendChild(historyEntry);
+    }
+</script>
+
+</body>
+</html>
